@@ -1,0 +1,64 @@
+name: Publish Staged APK Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0)"
+        required: true
+      title:
+        description: "Release title (e.g. 时习 v1.0)"
+        required: true
+      staging_branch:
+        description: "Temporary staging branch containing APK, sha256.txt, and release-notes.md"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.staging_branch }}
+
+      - name: Verify APK integrity
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          APK_FILE="ShiXi-${TAG}.apk"
+          if [ ! -f "$APK_FILE" ]; then
+            echo "Missing $APK_FILE"
+            exit 1
+          fi
+          sha256sum -c sha256.txt
+          ls -lh "$APK_FILE"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          APK_FILE="ShiXi-${TAG}.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file release-notes.md --latest
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --target main \
+              --title "$TITLE" \
+              --notes-file release-notes.md \
+              --latest
+          fi
+
+      - name: Clean up temporary staging branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGING_BRANCH: ${{ inputs.staging_branch }}
+        run: |
+          git push origin --delete "$STAGING_BRANCH" || true

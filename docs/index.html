@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>时习（ShiXi）官方下载 — 儿童英语自然拼读与单词拼写记忆 App</title>
+  <meta name="description" content="时习（ShiXi）儿童英语自然拼读与单词拼写记忆 Android App 官方 APK 下载页，适配希沃 W3 学习机与安卓手机。" />
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE5;
+      --border: #E6DEC9;
+      --ink: #22303C;
+      --ink-sub: #5D6D7E;
+      --teal: #2B9E8F;
+      --teal-dark: #1F7D71;
+      --teal-soft: #E3F5F2;
+      --coral: #E86A58;
+      --coral-soft: #FDECE9;
+      --blue: #3B7DD8;
+      --blue-soft: #E8F1FC;
+      --amber: #E59A24;
+      --amber-soft: #FEF5E4;
+      --purple: #845EC2;
+      --purple-soft: #F2ECFA;
+      --green: #3BB273;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--teal), var(--teal-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(43, 158, 143, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gh-link:hover {
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Download Card */
+    .hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(34, 48, 60, 0.04);
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill.teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .pill.amber { background: var(--amber-soft); color: #8C5500; }
+    .pill.coral { background: var(--coral-soft); color: var(--coral); }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-sub);
+      margin-bottom: 24px;
+    }
+
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 18px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 5px 0 var(--teal-dark);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: #258F81;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--teal-dark);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--teal);
+    }
+
+    .meta-line {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Right side Phonics Visual + QR Box */
+    .hero-side {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .demo-chunks {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chunk {
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 24px;
+      font-weight: 900;
+      border: 2px solid;
+    }
+
+    .chunk.c { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); }
+    .chunk.v { background: var(--coral-soft); color: var(--coral); border-color: var(--coral); }
+    .chunk.m { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+
+    .qr-wrap {
+      background: #fff;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .qr-wrap img {
+      width: 144px;
+      height: 144px;
+      display: block;
+    }
+
+    .qr-tip {
+      font-size: 13px;
+      color: var(--ink-sub);
+      font-weight: 600;
+    }
+
+    /* Feature Grid */
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+
+    .card ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--ink-sub);
+      font-size: 14px;
+    }
+
+    .card li { margin-bottom: 5px; }
+
+    /* Install Guide */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .step-card h4 { font-size: 16px; margin-bottom: 6px; }
+    .step-card p { font-size: 14px; color: var(--ink-sub); }
+
+    /* Changelog */
+    .changelog {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 24px;
+    }
+
+    .changelog pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+      line-height: 1.75;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 108 108" fill="none">
+            <path d="M20 42 C32 37 45 40 54 48 C63 40 76 37 88 42 L88 76 C76 72 63 74 54 81 C45 74 32 72 20 76 Z" fill="#FFFDF8"/>
+            <rect x="53" y="47" width="2" height="34" fill="#E5DDD0"/>
+            <path d="M28 52 L46 54 L46 58 L28 56 Z" fill="#E86A58"/>
+            <path d="M28 62 L44 64 L44 68 L28 66 Z" fill="#3B7DD8"/>
+            <path d="M62 54 L80 52 L80 56 L62 58 Z" fill="#2B9E8F"/>
+            <path d="M64 64 L80 62 L80 66 L64 68 Z" fill="#E59A24"/>
+            <path d="M54 17 L57.8 25.2 L66.8 26.2 L60.1 32.4 L61.9 41.2 L54 36.8 L46.1 41.2 L47.9 32.4 L41.2 26.2 L50.2 25.2 Z" fill="#FFD15C"/>
+          </svg>
+        </div>
+        <div>
+          <h1>时习 · ShiXi</h1>
+          <p>学而时习之 · 儿童自然拼读与单词拼写记忆</p>
+        </div>
+      </div>
+      <a class="gh-link" href="https://github.com/T1PM/ShiXi-Release/releases" target="_blank" rel="noopener">
+        📦 GitHub 历史版本
+      </a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="pill teal" id="version-badge">最新版本 v1.0</span>
+          <span class="pill amber">希沃 W3 16寸横屏适配</span>
+          <span class="pill coral">离线自然拼读发音</span>
+        </div>
+        <h2 class="hero-title">让孩子见词能读、<br/>听音就能拼对英语单词</h2>
+        <p class="hero-desc">
+          专为小学生打造的类纸护眼英语学习软件：把自然拼读 6 大关卡、滑轨连读、音块拆拼与内置防剧透拼写听写键盘融为一体，永久免费无广告。
+        </p>
+
+        <div class="download-actions">
+          <a class="btn-primary" id="download-btn" href="https://github.com/T1PM/ShiXi-Release/releases/download/v1.0/ShiXi-v1.0.apk">
+            ⬇️ 下载安卓 APK（<span id="btn-version">v1.0</span>）
+          </a>
+          <a class="btn-secondary" id="release-link" href="https://github.com/T1PM/ShiXi-Release/releases/latest" target="_blank" rel="noopener">
+            前往 Release 页面
+          </a>
+        </div>
+
+        <div class="meta-line">
+          <span>📱 适用系统：Android 7.0+（希沃 W3 / 安卓手机）</span>
+          <span id="apk-size">📦 安装包大小：加载中...</span>
+          <span id="release-date">🗓️ 发布日期：2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="demo-chunks" aria-label="自然拼读音块示意">
+          <span class="chunk c">tr</span>
+          <span class="chunk m">ai</span>
+          <span class="chunk c">n</span>
+        </div>
+        <div class="qr-wrap">
+          <img
+            id="qr-img"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=https%3A%2F%2Fgithub.com%2FT1PM%2FShiXi-Release%2Freleases%2Flatest"
+            alt="手机扫码下载时习 APK"
+          />
+        </div>
+        <div class="qr-tip">手机浏览器扫码直接下载最新 APK</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">✨ 两大核心互动学习模块</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🌈 自然拼读乐园（6 关 30 单元）</h3>
+        <p>从 26 个字母自然音起步，覆盖 CVC 短元音、辅音双字母组合、魔法 E 长元音、元音团队、R 控元音与多音节拍手拆拼。</p>
+        <ul>
+          <li><strong>26 字母发声墙</strong>：红元音 / 蓝辅音分色，点一点听纯正自然拼读短音与口诀</li>
+          <li><strong>四步互动闭环</strong>：听音认形 → 滑轨磁吸拼读 → 听音寻宝 → 音素积木拼词</li>
+          <li><strong>魔法 E 变身实验室</strong>：cap → cape 一键施法对比听音</li>
+          <li><strong>全离线语音</strong>：内置 416 条儿童自然语音，无网也能随时学</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>✍️ 单词拼写记忆馆（告别记不住拼写）</h3>
+        <p>内置 4 套小学分级词库（269 词）与家长自定义听写本，用音块拆拼 + 艾宾浩斯成长树把拼写练进肌肉记忆。</p>
+        <ul>
+          <li><strong>四阶递进闯关</strong>：音形认读卡 → 音块填空 → 积木拼词 → 听写盲拼</li>
+          <li><strong>内置儿童拼写键盘</strong>：大键帽 + 元音高亮，彻底屏蔽系统输入法自动联想剧透</li>
+          <li><strong>错词对比反馈</strong>：拼错时展示按自然拼读音块拆分，自动归入错词专练</li>
+          <li><strong>家长自定义听写本</strong>：粘贴学校每周听写单词，自动拆分音块生成游戏</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section-title">🖥️ 希沃 W3 学习机与安卓手机安装指南</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>下载官方签名 APK</h4>
+        <p>在电脑、手机或希沃 W3 浏览器中点击上方按钮下载 <code>ShiXi-vX.X.apk</code>。正式版采用 V1+V2+V3 全方案签名，后续可直接覆盖升级不丢进度。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>希沃 W3 U 盘安装</h4>
+        <p>将 APK 复制到 <strong>FAT32 格式 U 盘</strong>，插入希沃 W3 学习机，打开桌面【文件】应用，找到 USB 中的安装包点击安装即可。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>家长小程序授权</h4>
+        <p>如学习机开启了家长守护模式，安装完成后请在微信【亲子守护】小程序 →【应用管理】中通过「时习」的应用使用申请。</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">📝 最新版本更新日志</h2>
+    <div class="changelog">
+      <pre id="release-notes">时习（ShiXi）v1.0 正式首发版：
+• 完整上线「自然拼读乐园」：6 大进阶关卡、30 个拼读单元、185 个精选例词、26 字母发声墙、魔法 E 变身实验室与滑轨磁吸拼读
+• 完整上线「单词拼写记忆馆」：4 套小学分级词库（269 词）、四阶递进闯关、内置儿童防剧透拼写键盘、艾宾浩斯成长树与错词专练
+• 支持「家长自定义听写本」：按行录入学校听写词，自动拆分自然拼读音块
+• 三层音频引擎：416 条内置离线自然拼读语音 + 美音/英音切换 + 联网自动缓存真人词典发音 + 系统 TTS 保底
+• 专为希沃 W3（16 寸 2.5K 类纸护眼横屏）与安卓手机（竖屏）双端深度自适应，支持本地 JSON 无损备份恢复</pre>
+    </div>
+
+    <footer>
+      时习（ShiXi） · 学而时习之，不亦说乎 · V1+V2+V3 正式签名 · 永久离线免费使用
+    </footer>
+  </div>
+
+  <script>
+    (async function fetchLatestRelease() {
+      try {
+        const res = await fetch("https://api.github.com/repos/T1PM/ShiXi-Release/releases/latest", {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const tag = data.tag_name || "v1.0";
+        const apk = (data.assets || []).find(a => a.name && a.name.endsWith(".apk"));
+        const downloadUrl = apk ? apk.browser_download_url : (data.html_url || "https://github.com/T1PM/ShiXi-Release/releases/latest");
+
+        document.getElementById("version-badge").textContent = "最新版本 " + tag;
+        document.getElementById("btn-version").textContent = tag;
+        document.getElementById("download-btn").href = downloadUrl;
+        if (data.html_url) {
+          document.getElementById("release-link").href = data.html_url;
+        }
+        if (apk && apk.size) {
+          const mb = (apk.size / (1024 * 1024)).toFixed(2);
+          document.getElementById("apk-size").textContent = "📦 安装包大小：" + mb + " MB";
+        }
+        if (data.published_at) {
+          document.getElementById("release-date").textContent = "🗓️ 发布日期：" + data.published_at.slice(0, 10);
+        }
+        if (data.body) {
+          document.getElementById("release-notes").textContent = data.body;
+        }
+        document.getElementById("qr-img").src =
+          "https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=" + encodeURIComponent(downloadUrl);
+      } catch (e) {
+        // Keep static v1.0 fallback smoothly
+      }
+    })();
+  </script>
+</body>
+</html>
